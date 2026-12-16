@@ -1,35 +1,63 @@
 import { Component } from '@angular/core';
+import { OrbitStageComponent } from '../../components/orbit-stage/orbit-stage';
 import { OrbitCore } from '../../components/orbit-core/orbit-core';
 import { OrbitSatelliteComponent } from '../../components/orbit-satellite/orbit-satellite';
+import { OrbitNodeComponent } from '../../components/orbit-node/orbit-node';
+import { OrbitHudComponent } from '../../components/orbit-hud/orbit-hud';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [OrbitCore, OrbitSatelliteComponent],
+  imports: [
+    OrbitStageComponent,
+    OrbitCore,
+    OrbitSatelliteComponent,
+    OrbitNodeComponent,
+    OrbitHudComponent,
+  ],
   template: `
-    <main class="stage">
-      <app-orbit-core link="/core" />
+    <app-orbit-stage>
+      <!-- Moldura HUD estilo Alien: Isolation ao redor da órbita -->
+      <app-orbit-hud />
+
+      <!-- Núcleo central -->
+      <app-orbit-core link="/hub" sectorLabel="CORE_STATION" label="HOME / ABOUT" />
+
+      <!-- Por padrão só o título; o restante (setor, metadados) surge no hover. -->
+      <app-orbit-satellite
+        link="/projetos"
+        sectorLabel="SECTOR_01"
+        label="Projetos"
+        metaLabel="DIST: 12u"
+        [radius]="220"
+        [duration]="60"
+        [size]="40"
+        [phase]="0.0"
+      />
+
+      <app-orbit-node
+        link="/experiencia"
+        sectorLabel="SECTOR_02"
+        titleLabel="experience_timeline"
+        [metaLines]="['PING: 22ms']"
+        [radius]="340"
+        [duration]="85"
+        [size]="44"
+        [reverse]="true"
+        [phase]="0.33"
+      />
+
       <app-orbit-satellite
         link="/contato"
-        label="satell: contato"
-        [radius]="405"
-        [squash]="0.62"
-        [tilt]="-230"
-        [duration]="54"
-        [size]="54"
-        [imageSrc]="'/assets/satelite.png'"
+        sectorLabel="SECTOR_03"
+        label="Contato"
+        metaLabel="PING: 31ms"
+        [radius]="460"
+        [duration]="115"
+        [size]="46"
+        [phase]="0.66"
       />
-    </main>
-  `,
-  styles: `
-    .stage {
-      position: relative;
-      min-height: 100vh;
-      background: #080d08;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    </app-orbit-stage>
   `,
 })
 export class Home {}

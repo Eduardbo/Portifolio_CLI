@@ -6,16 +6,25 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
-    path: 'core',
+    path: 'hub',
+    loadComponent: () => import('./pages/hub/hub').then((m) => m.Hub),
+  },
+  {
+    path: 'projetos',
     loadComponent: () =>
-      import('./pages/core-page/core-page').then((m) => m.CorePage),
+      import('./pages/projetos/projetos').then((m) => m.Projetos),
+  },
+  {
+    path: 'experiencia',
+    loadComponent: () =>
+      import('./pages/experiencia/experiencia').then((m) => m.Experiencia),
   },
   {
     path: 'contato',
     loadComponent: () =>
-      import('./pages/satellite-page/satellite-page').then(
-        (m) => m.SatellitePage,
-      ),
+      import('./pages/contato/contato').then((m) => m.Contato),
   },
+  // Compatibilidade com rotas antigas
+  { path: 'core', redirectTo: 'hub' },
   { path: '**', redirectTo: '' },
 ];

@@ -1,7 +1,27 @@
 @import "tailwindcss";
 
 :root {
+  /* Paleta terminal/radar CRT verde-fósforo */
   --bg-crt: #050c06;
-  --fg-phosphor: #39ff14;
+  --bg-crt-deep: #030704;
+  --bg-crt-core: #0a140c;
+
+  --phosphor: #39ff14;
+  --phosphor-dim: rgba(57, 255, 20, 0.42);
+  --phosphor-faint: rgba(57, 255, 20, 0.16);
+  --phosphor-grid: rgba(57, 255, 20, 0.05);
+  --emerald-faint: rgba(16, 185, 80, 0.14);
+
+  --cyan: #67e8f9;
   --fg-amber: #ffbf00;
+
+  /* Tipografia monoespaçada padrão do sistema orbital */
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Glow CRT âmbar para o núcleo (globo) */
+.crt-glow-amber {
+  filter:
+    drop-shadow(0 0 4px rgba(255, 191, 0, 0.55))
+    drop-shadow(0 0 12px rgba(255, 191, 0, 0.25));
 }
