@@ -1,4 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+interface GeoIp {
+  ip: string;
+  region: string;
+  region_code: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+  linkStable: string;
+}
+
+interface Forecast {
+  current: { temperature_2m: number };
+}
 
 /**
  * Moldura HUD estilo terminal Alien: Isolation para a tela da órbita.
@@ -23,27 +38,29 @@ import { Component } from '@angular/core';
 
       <!-- Cabeçalho -->
       <header class="hud-head">
-        <span class="brand">APOLLO&#8203;//NAV_ARRAY</span>
+        <span class="brand">PORTFÓLIO&#8203;//EDUARDO B.</span>
         <span class="sep">::</span>
         <span class="mode">ORBITAL_MAP</span>
-        <span class="live">&#9679; LIVE</span>
+        <span class="live blink">&#9679;</span>
+        <span class="live"> LIVE</span>
       </header>
 
       <!-- Coluna de diagnóstico (esquerda) -->
       <aside class="diag">
         <p class="diag-h">// SYS_DIAG</p>
-        <p>PWR &nbsp;&nbsp;&nbsp;[||||||||&middot;&middot;] 84%</p>
-        <p>O2 &nbsp;&nbsp;&nbsp;&nbsp;[|||||||||&middot;] 92%</p>
-        <p>TEMP &nbsp;&nbsp;19.4&deg;C</p>
-        <p>NODES &nbsp;03 / 03</p>
-        <p class="ok">LINK STABLE</p>
+        <p>Region: {{ regionUser() }}</p>
+        <p>Region Code: {{ regionCodeUser() }}</p>
+        <p>Country: {{ countryUser() }}</p>
+        <p class="live">IP &nbsp;&nbsp;&nbsp;&nbsp;{{ ipLocalizacaoUser() }}</p>
+        <p>TEMP &nbsp;&nbsp;{{ tempUser() !== null ? tempUser() : '...'}}&deg;C</p>
+        <p>LAT &nbsp;&nbsp;&nbsp;{{ latUser() !== null ? latUser() : '...' }}</p>
+        <p>LON &nbsp;&nbsp;&nbsp;{{ lonUser() !== null ? lonUser() : '...' }}</p>
+        <p class="ok">{{ linkStable() }}</p>
       </aside>
 
       <!-- Coluna de coordenadas (direita) -->
       <aside class="coords">
         <p class="diag-h">// TRACKING</p>
-        <p>LAT -23.55</p>
-        <p>LON -46.63</p>
         <p>AZ &nbsp;138.2</p>
         <p>SCAN &nbsp;ACTIVE</p>
       </aside>
@@ -134,13 +151,13 @@ import { Component } from '@angular/core';
 
     .diag, .coords {
       position: absolute;
-      top: 50%;
+      top: 18%;
       transform: translateY(-50%);
       font-size: 0.72rem;
       letter-spacing: 0.08em;
-      line-height: 1.9;
+      line-height: 1.5;
     }
-    .diag { left: 28px; }
+    .diag { left: 30px; }
     .coords { right: 28px; text-align: right; }
 
     .diag-h {
@@ -155,7 +172,7 @@ import { Component } from '@angular/core';
     .hud-foot {
       position: absolute;
       bottom: 22px;
-      left: 50%;
+      left: 3%;
       transform: translateX(-50%);
       width: min(90vw, 900px);
       display: flex;
@@ -186,4 +203,47 @@ import { Component } from '@angular/core';
     }
   `,
 })
-export class OrbitHudComponent {}
+export class OrbitHudComponent {
+  private readonly http = inject(HttpClient);
+
+  readonly ipLocalizacaoUser = signal('--.--.--.--');
+  readonly regionUser = signal<string>('...');
+  readonly regionCodeUser = signal<string>('...');
+  readonly countryUser = signal<string>('...');
+  readonly latUser = signal<number | null>(null);
+  readonly lonUser = signal<number | null>(null);
+  readonly tempUser = signal<number | null>(null);
+  readonly linkStable = signal<string>('Unstable');
+
+  constructor() {
+    this.http.get<GeoIp>(`https://ipwho.is/?_=${Date.now()}`).subscribe({
+      next: (geo) => {
+        this.ipLocalizacaoUser.set(geo.ip);
+        this.regionCodeUser.set(geo.region_code);
+        this.regionUser.set(geo.region);
+        this.countryUser.set(geo.country);
+        this.latUser.set(geo.latitude);
+        this.lonUser.set(geo.longitude);
+        this.loadTemperature(geo.latitude, geo.longitude);
+        this.linkStable.set('Link Stable');
+      },
+      error: () => {
+        this.ipLocalizacaoUser.set('OFFLINE');
+        this.regionCodeUser.set('...');
+        this.regionUser.set('...');
+        this.countryUser.set('...');
+        this.linkStable.set('Unstable');
+      }
+    });
+  }
+
+  private loadTemperature(lat: number, lon: number): void {
+    const url =
+      `https://api.open-meteo.com/v1/forecast` +
+      `?latitude=${lat}&longitude=${lon}&current=temperature_2m`;
+    this.http.get<Forecast>(url).subscribe({
+      next: (f) => this.tempUser.set(f.current.temperature_2m),
+      error: () => {},
+    });
+  }
+}
