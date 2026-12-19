@@ -1,1 +1,5 @@
-<router-outlet />
+<app-boot-sequence (done)="onBootDone()" />
+@if (booted()){
+    <router-outlet />
+}
+  

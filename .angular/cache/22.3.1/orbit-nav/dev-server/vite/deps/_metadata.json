@@ -1,45 +1,73 @@
 {
-  "hash": "78b37472",
-  "configHash": "5aebb5a8",
+  "hash": "754f46ce",
+  "configHash": "4b71394f",
   "lockfileHash": "019b745f",
-  "browserHash": "c03f1986",
+  "browserHash": "024654d0",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "067aac17",
+      "fileHash": "97636183",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "bac24939",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "d9193a5b",
+      "fileHash": "d7d11b37",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "a1bbab58",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "bbf9ce7b",
+      "fileHash": "bf60fdff",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "825c2cf6",
+      "fileHash": "331c65bb",
       "needsInterop": false
     }
   },
   "chunks": {
-    "common-HcCqXpPG": {
-      "file": "common-HcCqXpPG.js",
+    "_xhr-chunk-BbNsp3kE": {
+      "file": "_xhr-chunk-BbNsp3kE.js",
+      "isDynamicEntry": false
+    },
+    "common-D9wRTz8u": {
+      "file": "common-D9wRTz8u.js",
       "isDynamicEntry": false
     },
     "core-CA5T-NvB": {
       "file": "core-CA5T-NvB.js",
       "isDynamicEntry": false
     },
-    "platform-browser-CDVMxVSD": {
-      "file": "platform-browser-CDVMxVSD.js",
+    "createObject-Bu9pCsNR": {
+      "file": "createObject-Bu9pCsNR.js",
+      "isDynamicEntry": false
+    },
+    "from-CbvC88Df": {
+      "file": "from-CbvC88Df.js",
+      "isDynamicEntry": false
+    },
+    "http-DWH0Ea_C": {
+      "file": "http-DWH0Ea_C.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-COZtBMOF": {
+      "file": "platform-browser-COZtBMOF.js",
       "isDynamicEntry": false
     }
   }
